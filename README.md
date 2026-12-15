@@ -52,3 +52,9 @@ From the `spillnav` directory, start a local server and open the [interactive de
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
+
+## Publishing
+
+Update the version in `package.json`, then publish a GitHub release tagged `v` followed by that version. For example, tag version `0.1.2` as `v0.1.2`.
+
+GitHub Actions checks the tag and publishes to npm using trusted publishing. Stable releases go to `latest`, and prereleases go to `next`. A new trusted publisher must complete its first successful publish within two days. [npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)

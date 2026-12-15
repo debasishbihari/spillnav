@@ -1,7 +1,12 @@
 {
   "name": "spillnav",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep navigation links visible as space allows and move the rest into a More menu.",
+  "homepage": "https://debasishbihari.github.io/spillnav/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/debasishbihari/spillnav.git"
+  },
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",

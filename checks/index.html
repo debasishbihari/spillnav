@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-status="running">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spillnav browser checks</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body {
+    margin: 2rem;
+    font-family: system-ui, sans-serif;
+  }
+
+  .fixture [data-spillnav],
+  .fixture [data-spillnav-primary] {
+    column-gap: 10px;
+  }
+
+  .fixture [data-spillnav-primary] > li {
+    inline-size: 70px;
+    box-sizing: border-box;
+  }
+
+  .fixture [data-spillnav-more] {
+    inline-size: 50px;
+  }
+</style>
+<main>
+  <h1>Spillnav browser checks</h1>
+  <p id="summary" role="status">Running checks…</p>
+  <ol id="results"></ol>
+  <div id="fixtures"></div>
+</main>
+<script type="module" src="./checks.js"></script>

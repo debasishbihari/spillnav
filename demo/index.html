@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Try Spillnav, a small npm package that fits navigation links to the available space.">
+    <title>Spillnav · Navigation that fits</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./demo.css">
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <header class="site-header page-width">
+      <a class="wordmark" href="./" aria-label="Spillnav home">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Spillnav
+      </a>
+      <a class="usage-link" href="#usage">Usage <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main class="page-width">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <h1 id="title">Navigation<br class="title-break"> that fits<span>.</span></h1>
+          <p class="intro-text">Spillnav moves links into a More menu as space runs out. It works with plain HTML and has zero dependencies.</p>
+        </div>
+
+        <div class="install">
+          <p id="install-label">Install in your frontend project</p>
+          <div class="install-command" role="group" aria-labelledby="install-label">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="install-command">npm install spillnav</code>
+            <button id="copy-command" type="button">Copy</button>
+          </div>
+          <span id="copy-status" class="visually-hidden" role="status"></span>
+        </div>
+      </section>
+
+      <section class="playground" aria-labelledby="playground-title">
+        <div class="playground-header">
+          <div>
+            <h2 id="playground-title">Playground</h2>
+            <p>Resize the preview to see links move.</p>
+          </div>
+          <div class="presets" role="group" aria-label="Preview width presets">
+            <button type="button" data-width="narrow" aria-pressed="false">Narrow</button>
+            <button type="button" data-width="medium" aria-pressed="true">Medium</button>
+            <button type="button" data-width="wide" aria-pressed="false">Wide</button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-inner" id="preview-area">
+            <div class="preview" id="preview">
+              <div class="preview-header">
+                <span class="preview-icon" aria-hidden="true">W</span>
+                <span>Waypoint</span>
+                <span class="preview-divider" aria-hidden="true"></span>
+                <span class="preview-caption">Team workspace</span>
+              </div>
+
+              <nav class="preview-nav" aria-label="Waypoint workspace" data-spillnav>
+                <ul data-spillnav-primary>
+                  <li><a href="#overview" aria-current="location">Overview</a></li>
+                  <li><a href="#projects">Projects</a></li>
+                  <li><a href="#activity">Activity</a></li>
+                  <li><a href="#reports">Reports</a></li>
+                  <li><a href="#people">People</a></li>
+                  <li><a href="#settings">Settings</a></li>
+                  <li><a href="#billing">Billing</a></li>
+                </ul>
+                <details data-spillnav-more hidden>
+                  <summary>More</summary>
+                  <ul data-spillnav-overflow></ul>
+                </details>
+              </nav>
+
+              <div class="preview-content" aria-live="polite">
+                <section id="overview" data-preview-page>
+                  <h3>Workspace overview</h3>
+                  <p>A quick look at your team’s work.</p>
+                </section>
+                <section id="projects" data-preview-page>
+                  <h3>Projects</h3>
+                  <p>Find active projects and upcoming milestones.</p>
+                </section>
+                <section id="activity" data-preview-page>
+                  <h3>Recent activity</h3>
+                  <p>See what changed across your workspace.</p>
+                </section>
+                <section id="reports" data-preview-page>
+                  <h3>Reports</h3>
+                  <p>Review project progress and team metrics.</p>
+                </section>
+                <section id="people" data-preview-page>
+                  <h3>People</h3>
+                  <p>Find the people in your workspace.</p>
+                </section>
+                <section id="settings" data-preview-page>
+                  <h3>Workspace settings</h3>
+                  <p>Manage your team’s workspace preferences.</p>
+                </section>
+                <section id="billing" data-preview-page>
+                  <h3>Billing</h3>
+                  <p>Review your plan and billing history.</p>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="size-control">
+            <label for="preview-width">Preview width</label>
+            <input id="preview-width" type="range" min="240" max="740" value="440">
+            <output id="width-output" for="preview-width">440 px</output>
+          </div>
+          <div class="layout-status"><span aria-hidden="true"></span><span id="layout-status" role="status">Measuring links</span></div>
+        </div>
+      </section>
+
+      <section class="usage" id="usage" aria-labelledby="usage-title">
+        <div>
+          <h2 id="usage-title">Use it in your app</h2>
+          <p>Mark up your navigation with a primary list and a More menu, then initialize Spillnav on the navigation element.</p>
+        </div>
+        <pre><code><span class="code-keyword">import</span> { createSpillNav } <span class="code-keyword">from</span> <span class="code-string">'spillnav'</span>;
+<span class="code-keyword">import</span> <span class="code-string">'spillnav/style.css'</span>;
+
+createSpillNav(document.querySelector(<span class="code-string">'[data-spillnav]'</span>));</code></pre>
+      </section>
+    </main>
+  </body>
+</html>

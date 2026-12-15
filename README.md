@@ -2,6 +2,8 @@
 
 Spillnav keeps the first links in a horizontal navigation bar visible and moves the remaining links into a More menu when space runs out. Link order, event listeners, and keyboard focus survive the move. It works with plain HTML and has zero runtime dependencies.
 
+[Try the live demo](https://debasishbihari.github.io/spillnav/).
+
 ## Install
 
 Run this from your frontend project.

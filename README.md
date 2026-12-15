@@ -53,8 +53,25 @@ From the `spillnav` directory, start a local server and open the [interactive de
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Publishing
+## Release checklist
 
-Update the version in `package.json`, then publish a GitHub release tagged `v` followed by that version. For example, tag version `0.1.2` as `v0.1.2`.
+1. **Match the version and tag.** Set `version` in `package.json` to an unpublished npm version. Commit and push the change, then tag that commit with `v` followed by the exact version. For example, tag `0.1.4` as `v0.1.4`.
+2. **Check trusted publishing.** Confirm that npm requires 2FA and disallows bypass tokens. The trusted publisher should show **Valid** for `debasishbihari/spillnav` and `publish.yml`, with permission to run `npm publish`. GitHub Actions authenticates with short-lived OIDC credentials under this policy. [Spillnav npm settings](https://www.npmjs.com/package/spillnav/access) · [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/#how-to-configure-maximum-security)
+3. **Publish the GitHub release.** Use the GitHub UI or a user-authenticated `gh release create` to publish the release for that tag. Check that **Publish to npm** succeeds for the tagged commit. The workflow puts stable releases on `latest` and prereleases on `next`. [Publish to npm runs](https://github.com/debasishbihari/spillnav/actions/workflows/publish.yml)
+4. **Verify npm and the package signature.** Once npm serves the release, use the commands below with the released version. Check the exact version and expected dist-tag, then confirm that the audit reports a verified registry signature and a verified attestation.
 
-GitHub Actions checks the tag and publishes to npm using trusted publishing. Stable releases go to `latest`, and prereleases go to `next`. A new trusted publisher must complete its first successful publish within two days. [npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)
+   ```sh
+   (
+     set -e
+     version=0.1.4
+     registry=https://registry.npmjs.org/
+     cd "$(mktemp -d)"
+     npm view "spillnav@$version" version dist-tags dist.attestations --json --registry "$registry"
+     npm install "spillnav@$version" --ignore-scripts --registry "$registry"
+     npm audit signatures --registry "$registry"
+   )
+   ```
+
+5. **Match the provenance to the release.** Open the provenance details on npm for the exact version. Match **Build Summary** to the successful GitHub Actions run, **Source Commit** to the release tag's commit, and **Build File** to `.github/workflows/publish.yml`. [npm provenance guide](https://docs.npmjs.com/viewing-package-provenance/)
+
+A new trusted publisher must complete its first successful publish within two days. [npm trusted publisher expiry](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)
